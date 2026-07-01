@@ -1,0 +1,40 @@
+If you're using a Debian-based distribution (such as Kali Linux, Ubuntu, or Parrot OS), the command depends on your distro.
+
+Kali Linux
+
+The rockyou.txt wordlist is usually included in the wordlists package, but it may be compressed.
+
+sudo apt update
+sudo apt install -y wordlists
+
+Then check:
+
+ls /usr/share/wordlists/
+
+If you see rockyou.txt.gz, extract it:
+
+sudo gzip -d /usr/share/wordlists/rockyou.txt.gz
+
+Now verify:
+
+cat /usr/share/wordlists/rockyou.txt | head
+If the package isn't available (Ubuntu, Debian, etc.)
+
+Download it directly:
+
+sudo mkdir -p /usr/share/wordlists
+cd /usr/share/wordlists
+sudo wget https://github.com/brannondorsey/naive-hashcat/releases/download/data/rockyou.txt
+
+Verify:
+
+head /usr/share/wordlists/rockyou.txt
+To check your Linux distribution
+
+Run:
+
+cat /etc/os-release
+
+Tell me the output (or simply tell me your distro, e.g. Kali, Ubuntu, Debian, Parrot), and I'll give you the exact installation command.
+
+
